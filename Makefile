@@ -105,6 +105,11 @@ trivy: build ## Scan Docker image for vulnerabilities
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/trivy.sh image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 ghcr.io/shakiyam/pptx2txt | sed -n '/^Total:/,$$p'
 
+# --image-src remote skips a same-named local build, which trivy prefers by default
+trivy_published: ## Scan published Docker image for vulnerabilities
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/trivy.sh image --quiet --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --image-src remote ghcr.io/shakiyam/pptx2txt:latest | sed -n '/^Total:/,$$p'
+
 # Exporting in the same recipe keeps requirements.txt, which pip installs without containers, in step with uv.lock
 update_uv_lock: ## Update uv.lock and export requirements.txt from it
 	@echo -e "\033[36m$@\033[0m"
