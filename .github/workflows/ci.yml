@@ -10,6 +10,20 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  check_for_updates:
+    name: Check for updates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run make --keep-going check_for_updates
+        run: make --keep-going check_for_updates
+      - name: Run make update_uv_lock
+        run: make update_uv_lock
+      - name: Run check_for_file_updates.sh
+        run: ./tools/check_for_file_updates.sh uv.lock
   format:
     name: Format
     runs-on: ubuntu-latest
@@ -79,7 +93,7 @@ jobs:
     permissions:
       contents: read
       packages: write # Push images to GitHub Container Registry
-    needs: [format, lint, mypy, pip_licenses, test, trivy]
+    needs: [check_for_updates, format, lint, mypy, pip_licenses, test, trivy]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
