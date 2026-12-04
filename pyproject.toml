@@ -25,6 +25,7 @@ target-version = "py311"
 [tool.ruff.lint]
 select = [
     "A",      # flake8-builtins
+    "ANN",    # flake8-annotations
     "B",      # flake8-bugbear
     "C4",     # flake8-comprehensions
     "E",      # pycodestyle errors
