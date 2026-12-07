@@ -8,16 +8,10 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "mypy",
     "pip-licenses",
     "ptpython",
+    "ty",
 ]
-
-[tool.mypy]
-python_version = "3.11"
-strict = true
-ignore_missing_imports = true
-show_error_codes = true
 
 [tool.ruff]
 target-version = "py311"
@@ -40,6 +34,13 @@ select = [
     "UP",     # pyupgrade (includes f-string)
     "W",      # pycodestyle warnings
 ]
+
+# Raised from the default "ignore": the first two keep checks that mypy's strict mode made,
+# and possibly-unresolved-reference catches names that may be unbound at runtime
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
 
 [tool.uv]
 exclude-newer = "3 days"

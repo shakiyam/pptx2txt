@@ -48,16 +48,6 @@ jobs:
         run: make --keep-going lint
         env:
           GH_TOKEN: ${{ github.token }}
-  mypy:
-    name: mypy
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - name: Run make mypy
-        run: make mypy
   pip_licenses:
     name: pip-licenses
     runs-on: ubuntu-latest
@@ -88,12 +78,22 @@ jobs:
           persist-credentials: false
       - name: Run make trivy
         run: make trivy
+  ty:
+    name: ty
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Run make ty
+        run: make ty
   build:
     name: Build and Push
     permissions:
       contents: read
       packages: write # Push images to GitHub Container Registry
-    needs: [check_for_updates, format, lint, mypy, pip_licenses, test, trivy]
+    needs: [check_for_updates, format, lint, pip_licenses, test, trivy, ty]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:

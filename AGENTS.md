@@ -41,7 +41,7 @@ make format
 make lint
 
 # Run Python type checking
-make mypy
+make ty
 
 # List all targets, including individual formatters and linters
 make help
@@ -77,7 +77,7 @@ The project uses `uv` to manage dependencies. Edit `pyproject.toml` to add/remov
 
 ## Development Workflow
 
-1. The project uses containerized tools for consistency - most development tools (ruff, mypy, shellcheck, etc.) run inside Docker containers
+1. The project uses containerized tools for consistency - most development tools (ruff, ty, shellcheck, etc.) run inside Docker containers
 2. When running Python code for testing or verification, always use `./pptx2txt_dev python3` instead of the host's `python3` to ensure correct dependencies and environment
 3. All shell scripts and tools follow strict error handling (`set -Eeu -o pipefail`)
 
