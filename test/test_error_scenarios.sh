@@ -46,7 +46,7 @@ run_test() {
   local stderr_content
   stderr_content=$(cat "$stderr_file")
   if [ -n "$expected_stderr_pattern" ]; then
-    if echo "$stderr_content" | grep -qi "$expected_stderr_pattern"; then
+    if grep -qi "$expected_stderr_pattern" "$stderr_file"; then
       echo "✓ Expected message pattern found: '$expected_stderr_pattern'"
     else
       echo "✗ Expected message pattern NOT found: '$expected_stderr_pattern'"
@@ -57,7 +57,7 @@ run_test() {
   fi
 
   # Check that Python stack traces should NOT appear
-  if echo "$stderr_content" | grep -q "Traceback"; then
+  if grep -q "Traceback" "$stderr_file"; then
     echo "✗ Python stack trace found - not user-friendly!"
     exit_code_pass=false
   else
