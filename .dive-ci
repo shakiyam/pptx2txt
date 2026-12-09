@@ -1,6 +1,4 @@
-# TODO: Remove this file to restore dive's default thresholds once base image includes libssl3t64 >= 3.5.10-1~deb13u1 (CVE-2026-107494, CVE-2026-124709)
-# Temporarily raises highestUserWastedPercent from the default 0.1 to 0.35 because the OpenSSL upgrade wastes ~18 MB
-# TODO: Restore lowestEfficiency to 0.9 and highestUserWastedPercent to 0.35 once dive passes them on the base image alone
+# TODO: Remove this file to restore dive's default thresholds once dive passes them on the base image alone
 # Temporarily relaxed because the base image's own apt layers upgrade packages in its older rootfs (e.g. libc6, libssl3t64),
 # duplicating ~76 MB of system libraries across its layers
 rules:
