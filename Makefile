@@ -10,7 +10,7 @@ actionlint: ## Lint GitHub Actions workflow files
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/actionlint.sh
 
-all: check_for_updates format lint update_uv_lock ty pip_licenses dive trivy test ## Check for updates, format, lint, update uv.lock, ty, check licenses, build, scan image, and test
+all: check_for_updates format lint update_uv_lock ty pip_licenses trivy test ## Check for updates, format, lint, update uv.lock, ty, check licenses, build, scan image, and test
 
 build: ## Build image 'shakiyam/pptx2txt' from Dockerfile
 	@echo -e "\033[36m$@\033[0m"
@@ -35,10 +35,6 @@ check_for_image_updates: ## Check for image updates
 	@./tools/check_for_image_updates.sh "$$(awk -F'"' '/readonly UV_IMAGE=/{print $$2; exit}' tools/uv.sh)" ghcr.io/astral-sh/uv:python3.15-trixie-slim
 
 check_for_updates: check_for_action_updates check_for_image_updates ## Check for updates to all dependencies
-
-dive: build ## Analyze Docker image layers
-	@echo -e "\033[36m$@\033[0m"
-	@./tools/dive.sh --ci ghcr.io/shakiyam/pptx2txt:latest | awk '/Inefficient Files:/{skip=1} /Results:/{skip=0} !skip'
 
 # --space-redirects=false writes redirects like shfmt does (>/dev/null); dockerfmt 1.0 adds a space by default
 dockerfmt: ## Format Dockerfile
