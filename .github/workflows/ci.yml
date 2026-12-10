@@ -4,6 +4,7 @@ on:
     branches:
       - main
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -94,7 +95,7 @@ jobs:
       contents: read
       packages: write # Push images to GitHub Container Registry
     needs: [check_for_updates, format, lint, pip_licenses, test, trivy, ty]
-    if: github.event_name == 'push'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -111,10 +112,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get build date
+        id: build_date
+        run: echo "value=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
       - name: Build and Push
         uses: docker/build-push-action@v7
         with:
-          build-args: SOURCE_COMMIT=${{ github.sha }}
+          build-args: |
+            SOURCE_COMMIT=${{ github.sha }}
+            BUILD_DATE=${{ steps.build_date.outputs.value }}
           platforms: linux/amd64, linux/arm64
           push: true
           tags: ghcr.io/shakiyam/pptx2txt:latest
