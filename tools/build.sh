@@ -29,6 +29,7 @@ readonly IMAGE_NAME
 readonly DOCKERFILE
 
 if [[ $CONTAINER_ENGINE == docker ]]; then
+  # A provenance attestation differs on every build, which would change the image ID even when the content is unchanged
   ENGINE_OPTS=(--provenance=false --pull)
 else
   ENGINE_OPTS=(--pull=newer)
