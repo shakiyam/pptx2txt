@@ -31,6 +31,9 @@ else
       -e DOCKER_HOST=unix:///run/podman/podman.sock
     )
   fi
+  if [[ -n "${TRIVY_USERNAME:-}" && -n "${TRIVY_PASSWORD:-}" ]]; then
+    ENGINE_OPTS+=(-e TRIVY_USERNAME -e TRIVY_PASSWORD)
+  fi
   readonly ENGINE_OPTS
 
   $CONTAINER_ENGINE container run \
