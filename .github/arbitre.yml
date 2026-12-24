@@ -1,0 +1,7 @@
+rules:
+  # A canceled image push leaves no broken tag, and the run that supersedes it publishes the newer image
+  concurrency-cancels-release: off
+  missing-timeout: off
+  unpinned-uses:
+    policies:
+      "*": ref-pin

@@ -8,8 +8,8 @@ readonly SCRIPT_DIR
 # shellcheck disable=SC1091
 . "$SCRIPT_DIR"/container_engine.sh
 
-if command -v actionlint &>/dev/null; then
-  actionlint "$@"
+if command -v arbitre &>/dev/null; then
+  arbitre "$@"
 else
   CONTAINER_ENGINE=$(detect_container_engine)
   readonly CONTAINER_ENGINE
@@ -23,10 +23,10 @@ else
   readonly ENGINE_OPTS
 
   $CONTAINER_ENGINE container run \
-    --name "actionlint_$(uuidgen | head -c8)" \
+    --name "arbitre_$(uuidgen | head -c8)" \
     --rm \
     "${ENGINE_OPTS[@]}" \
     -v "$PWD":/work:ro \
     -w /work \
-    docker.io/rhysd/actionlint:latest "$@"
+    ghcr.io/jdx/arbitre:latest "$@"
 fi

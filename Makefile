@@ -6,11 +6,11 @@ ALL_TARGETS := $(shell grep -E -o ^[0-9A-Za-z_-]+: $(MAKEFILE_LIST) | sed 's/://
 .PHONY: $(ALL_TARGETS)
 .DEFAULT_GOAL := help
 
-actionlint: ## Lint GitHub Actions workflow files
-	@echo -e "\033[36m$@\033[0m"
-	@./tools/actionlint.sh
-
 all: check_for_updates format lint update_uv_lock ty pip_licenses trivy test ## Check for updates, format, lint, update uv.lock, ty, check licenses, build, scan image, and test
+
+arbitre: ## Lint GitHub Actions workflow files
+	@echo -e "\033[36m$@\033[0m"
+	@./tools/arbitre.sh
 
 build: ## Build image 'shakiyam/pptx2txt' from Dockerfile
 	@echo -e "\033[36m$@\033[0m"
@@ -58,7 +58,7 @@ hooks: ## Install git hooks
 	@ln -sf ../../hooks/pre-commit .git/hooks/pre-commit
 	@echo "Git hooks installed"
 
-lint: actionlint hadolint markdownlint ruff shellcheck zizmor ## Run all linting
+lint: arbitre hadolint markdownlint ruff shellcheck zizmor ## Run all linting
 
 markdownlint: ## Lint Markdown files
 	@echo -e "\033[36m$@\033[0m"
@@ -113,7 +113,7 @@ update_uv_lock: ## Update uv.lock and export requirements.txt from it
 
 yamlfmt: ## Format YAML files
 	@echo -e "\033[36m$@\033[0m"
-	@./tools/yamlfmt.sh .github/zizmor.yml .github/workflows/*.yml
+	@./tools/yamlfmt.sh .github/arbitre.yml .github/zizmor.yml .github/workflows/*.yml
 
 zizmor: ## Lint GitHub Actions workflows for security issues
 	@echo -e "\033[36m$@\033[0m"
