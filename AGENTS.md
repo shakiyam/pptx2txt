@@ -25,7 +25,7 @@ To add or remove dependencies, edit `pyproject.toml`, then run `make update_uv_l
 
 1. The project uses containerized tools for consistency - most development tools (ruff, ty, shellcheck, etc.) run inside Docker containers
 2. When running Python code for testing or verification, always use `./pptx2txt_dev python3` instead of the host's `python3` to ensure correct dependencies and environment
-3. All shell scripts and tools follow strict error handling (`set -Eeu -o pipefail`)
+3. Shell scripts meant to be run directly (with a shebang and execute permission) follow strict error handling (`set -Eeu -o pipefail`); files meant to be sourced leave shell options to the caller
 
 ## Decisions
 
