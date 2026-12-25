@@ -29,9 +29,13 @@ else
     readonly ARCHITECTURE
     LATEST=$(get_github_latest_release reteps/dockerfmt)
     readonly LATEST
+    # Install from a temporary file so that a failed download does not leave an empty executable
+    TEMP_FILE=$(mktemp)
+    readonly TEMP_FILE
+    trap 'rm -f "$TEMP_FILE"' EXIT
     curl -fL# "https://github.com/reteps/dockerfmt/releases/download/${LATEST}/dockerfmt-${LATEST}-linux-${ARCHITECTURE}.tar.gz" \
-      | tar xzf - -O dockerfmt \
-      | install -m 755 /dev/stdin "$DOCKERFMT"
+      | tar xzf - -O dockerfmt >"$TEMP_FILE"
+    install -m 755 "$TEMP_FILE" "$DOCKERFMT"
   fi
 fi
 readonly DOCKERFMT
