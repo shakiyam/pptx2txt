@@ -86,7 +86,7 @@ shfmt: ## Format shell scripts
 	@echo -e "\033[36m$@\033[0m"
 	@./tools/shfmt.sh -l -w -i 2 -ci -bn pptx2txt pptx2txt_dev test/*.sh tools/*.sh hooks/*
 
-test: build ## Test pptx2txt
+test: build build_dev ## Test pptx2txt
 	@echo -e "\033[36m$@\033[0m"
 	@./test/test_basic.sh
 	@./test/clean.sh
