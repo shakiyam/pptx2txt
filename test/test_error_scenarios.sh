@@ -8,8 +8,9 @@ echo "================================================================="
 echo
 
 FAILED_TESTS=0
-TEMP_DIR=$(mktemp -d)
-trap 'rm -rf $TEMP_DIR' EXIT
+# Keep fixtures in the directory mounted by both container wrappers.
+TEMP_DIR=$(mktemp -d ./tmp.XXXXXXXXXX)
+trap 'rm -rf "$TEMP_DIR"' EXIT
 
 # Function to run a test and check both exit code and output
 run_test() {
@@ -115,8 +116,29 @@ run_test "Test 5: Valid file processing" \
   "Should process file successfully with success message"
 rm -f sample1.txt
 
+../pptx2txt_dev python3 create_crc_test_files.py "$TEMP_DIR"
+
+run_test "Test 6: Damaged media" \
+  "../pptx2txt $TEMP_DIR/media.pptx" \
+  "1" \
+  "Bad CRC-32 for file 'ppt/media/" \
+  "Should report the CRC error by default"
+
+run_test "Test 7: Skip damaged media" \
+  "../pptx2txt --skip-media $TEMP_DIR/media.pptx" \
+  "0" \
+  "was saved" \
+  "Should extract the original slide text without reading media"
+printf '%s\n' '--- Slide 1 ---' 'Slide text' | diff - "$TEMP_DIR/media.txt"
+
+run_test "Test 8: Damaged slide" \
+  "../pptx2txt --skip-media $TEMP_DIR/slide.pptx" \
+  "1" \
+  "Bad CRC-32 for file 'ppt/slides/" \
+  "Should still report CRC errors in slides"
+
 echo "========================================="
-echo "Test Summary: $((5 - FAILED_TESTS))/5 tests passed"
+echo "Test Summary: $((8 - FAILED_TESTS))/8 tests passed"
 if [ $FAILED_TESTS -gt 0 ]; then
   echo "Failed tests: $FAILED_TESTS"
   exit 1

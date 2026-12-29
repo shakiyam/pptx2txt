@@ -31,16 +31,25 @@ To convert `.pptx` files to text, run the following command:
 Windows:
 
 ```console
-py pptx2txt.py [files ...]
+py pptx2txt.py [--skip-media] [files ...]
 ```
 
 Linux/macOS:
 
 ```console
-python3 pptx2txt.py [files ...]
+python3 pptx2txt.py [--skip-media] [files ...]
 ```
 
 The output will be saved as `.txt` files in the same directory as the input files.
+
+If conversion fails with a `Bad CRC-32` error for an embedded image, audio file or video, try `--skip-media`:
+
+```console
+python3 pptx2txt.py --skip-media slides.pptx
+```
+
+This option skips all entries under `ppt/media/` for each input file and leaves the original presentation unchanged.
+CRC errors in other entries, including slide text, still stop conversion.
 
 Tips
 ----
